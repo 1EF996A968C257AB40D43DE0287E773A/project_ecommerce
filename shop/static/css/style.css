@@ -1,0 +1,130 @@
+.carousel-item img{
+    object-fit: cover;
+    object-position:top;
+    height: 70vh;
+    overflow:hidden;
+}
+
+/* Dark Lavender for Add to Cart and Back to Categories buttons */
+/* Dark Lavender for Add to Cart and View buttons */
+.btn-primary {
+    background-color: #6A0DAD !important;
+    border-color: #6A0DAD !important;
+}
+
+.btn-primary:hover {
+    background-color: #734F96 !important;
+    border-color: #734F96 !important;
+}
+
+/* Dark Lavender for Back to Categories button */
+.btn-secondary {
+    background-color: #6A0DAD !important;
+    border-color: #6A0DAD !important;
+}
+
+.btn-secondary:hover {
+    background-color: #734F96 !important;
+    border-color: #734F96 !important;
+}
+
+/* Additional button styling for better appearance */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 0.2rem rgba(106, 13, 173, 0.25) !important;
+}
+
+/* Register Page Styles */
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.register-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.register-header {
+    background: linear-gradient(135deg, #6A0DAD 0%, #9b59b6 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.register-header h3 {
+    margin: 0;
+    font-weight: 300;
+    font-size: 1.8rem;
+}
+
+.register-body {
+    padding: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #6A0DAD;
+    box-shadow: 0 0 0 0.2rem rgba(106, 13, 173, 0.25);
+}
+
+.text-muted {
+    font-size: 0.85rem;
+}
+
+.btn-register {
+    background: linear-gradient(135deg, #6A0DAD 0%, #9b59b6 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(106, 13, 173, 0.4);
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.alert-dismissible .btn-close {
+    padding: 0.75rem;
+}
+
+@media (max-width: 576px) {
+    .register-body {
+        padding: 1.5rem;
+    }
+    
+    .register-header {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,158 @@
+{% extends 'shop/layouts/main.html'%}
+{% load static %}
+{% block title %}
+{{ category_name }} | Collections
+{% endblock title %}
+
+{% block content %}
+<div class="container" style="margin-top: 70px;">
+    <section class="py-5 text-center container">
+        <div class="row py-lg-6 col-md-8 mx-auto">
+            <div class="col-lg-8">
+                <h1 class="fw-light">{{ category_name }} Collection</h1>
+                <p class="lead text-muted">Discover our amazing {{ category_name }} products</p>
+                <p>
+                    <a href="{% url 'collections' %}" class="btn btn-secondary my-2">Back to Categories</a>
+                </p>
+                 
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-4 my-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h4 class="mb-3">{{ category_name }} Products</h4>
+                    <hr style="border-color:#300f3e;">
+                </div>
+                
+                {% if products %}
+                    {% for item in products %}
+                    <div class="col-md-4 col-lg-3 mb-4">
+                        <div class="card h-100">
+    
+
+                            <div style="height: 250px; overflow: hidden;">
+                                {% if item.product_image %}
+                                    <img src="{{ item.product_image.url }}" class="card-img-top" alt="{{ item.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                {% else %}
+                                    <img src="{% static 'images/no-image.jpg' %}" class="card-img-top" alt="No Image Available" style="width: 100%; height: 100%; object-fit: cover;">
+                                {% endif %}
+                            </div>
+                            
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-primary">{{ item.name }}</h5>
+                                <p class="card-text flex-grow-1">{{ item.description|truncatewords:12 }}</p>
+                                 <style>
+    body {
+      font-family: 'Poppins', sans-serif; /* Modern clean font */
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive; /* Elegant stylish font */
+      font-size: 3rem;
+      color: #6a0dad; /* Beautiful purple */
+      text-align: center;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+                                
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-muted">Vendor: {{ item.vendor }}</span>
+                                        <span class="badge bg-secondary">{{ item.quantity }} left</span>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        
+                                        <span class="text-decoration-line-through text-muted">₹{{ item.original_price }}</span>
+                                        <span class="text-primary fw-bold">₹{{ item.selling_price }}</span>
+                                    </div>
+                                    
+                                    {% if item.trending %}
+                                        <span class="badge bg-danger mt-2">Trending</span>
+                                    {% endif %}
+                                    
+                                    <!-- Cart Users Display -->
+                                    {% if item.get_cart_count > 0 %}
+                                        <div class="mt-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-shopping-cart"></i> 
+                                                {{ item.get_cart_count }} user{{ item.get_cart_count|pluralize }} added to cart
+                                            </small>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <!-- Action Buttons -->
+                                    <div class="mt-3">
+                                        {% if user.is_authenticated %}
+                                            <div class="d-grid gap-2">
+                                                {% if item.is_in_user_cart %}
+                                                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm">
+                                                        <i class="fas fa-shopping-cart"></i> Remove from Cart
+                                                    </a>
+                                                {% else %}
+                                                    <a href="{% url 'add_to_cart' item.id %}" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                                    </a>
+                                                {% endif %}
+                                                
+                                                {% if item.is_in_user_favorites %}
+                                                    <a href="{% url 'remove_from_favorites' item.id %}" class="btn btn-outline-danger btn-sm">
+                                                        <i class="fas fa-heart"></i> Remove from Favorites
+                                                    </a>
+                                                {% else %}
+                                                    <a href="{% url 'add_to_favorites' item.id %}" class="btn btn-outline-primary btn-sm">
+                                                        <i class="far fa-heart"></i> Add to Favorites
+                                                    </a>
+                                                {% endif %}
+                                            </div>
+                                        {% else %}
+                                            <div class="alert alert-info" role="alert">
+                                                <small>Please <a href="{% url 'login' %}?next={{ request.path }}" class="alert-link">login</a> to add items to cart or favorites.</small>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <div class="alert alert-info" role="alert">
+                            <h4 class="alert-heading">No Products Found</h4>
+                            <p>There are no products available in the {{ category_name }} category at the moment.</p>
+                            <hr>
+                            <a href="{% url 'collections' %}" class="btn btn-primary">Browse Other Categories</a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+// Update cart count in navbar
+function updateCartCount() {
+    fetch("{% url 'get_cart_count' %}")
+        .then(response => response.json())
+        .then(data => {
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.textContent = data.count;
+            }
+        });
+}
+
+// Update cart count on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+});
+</script>
+{% endblock content %}

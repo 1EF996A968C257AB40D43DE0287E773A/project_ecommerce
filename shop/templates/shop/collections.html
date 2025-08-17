@@ -1,0 +1,97 @@
+{% extends 'shop/layouts/main.html'%}
+{% load static %}
+{% block title %}
+Collections | Shopkart
+{% endblock title %}
+{% block content %}
+<div class="container">
+
+    <section class="py-5 text-center container" style="margin-top:70px;">
+        <div class="row py-lg-6 col-md-8 mx-auto">
+            <div class="col-lg-5">
+                <h1 style="color:indigo" font="italic">Wellcome  to Faraahh</h1>
+                <style>
+    body {
+      font-family: 'Poppins', sans-serif; /* Modern clean font */
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive; /* Elegant stylish font */
+      font-size: 3rem;
+      color: #6a0dad; /* Beautiful purple */
+      text-align: center;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+               
+                    <a href="{% url 'register' %}" class="btn btn-primary my-2">Already User</a>
+                    <a href="{% url 'register' %}" class="btn btn-secondary my-2">Register</a>
+            
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-4 my-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h4 class="mb-3">Categories</h4>
+                    <hr style="border-color:#300f3e;">
+                     <style>
+    body {
+      font-family: 'Poppins', sans-serif; /* Modern clean font */
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive; /* Elegant stylish font */
+      font-size: 3rem;
+      color: #6a0dad; /* Beautiful purple */
+      text-align: center;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+                </div>
+                
+                {% for item in category %}
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card h-100">
+                        <div style="height: 350px; overflow: hidden;">
+                            <img src="{{ item.image.url }}" class="card-img-top" alt="categories" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <a href="{% url 'collectionsview' item.name %}" class="btn btn-primary btn-sm mt-2">view</a>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">{{ item.name }}</h5>
+                            <p class="card-text flex-grow-1">{{ item.description|truncatewords:15 }}</p>
+                             <style>
+    body {
+      font-family: 'Poppins', sans-serif; /* Modern clean font */
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive; /* Elegant stylish font */
+      font-size: 3rem;
+      color: #6a0dad; /* Beautiful purple */
+      text-align: center;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock content %}
