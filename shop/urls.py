@@ -22,4 +22,7 @@ urlpatterns=[
     
     # AJAX endpoints
     path('ajax/cart-count/', views.get_cart_count, name='get_cart_count'),
+    
+    # Search URL
+    path('search/', views.search_products, name='search_products'),
 ]

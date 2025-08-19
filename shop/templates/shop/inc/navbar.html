@@ -46,6 +46,20 @@
       top: -8px;
       left: -5px;
     }
+    .dropdown-menu {
+      background-color: #430d72;
+      border: 1px solid #a89cc6;
+    }
+    .dropdown-item {
+      color: white !important;
+    }
+    .dropdown-item:hover {
+      background-color: #a89cc6;
+      color: white !important;
+    }
+    .dropdown-divider {
+      border-color: #a89cc6;
+    }
   </style>
 </head>
 <body>
@@ -57,6 +71,18 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Search Form -->
+      <form class="d-flex me-auto" method="get" action="{% url 'search_products' %}">
+        <div class="input-group" style="max-width: 300px;">
+          <input class="form-control form-control-sm" type="search" 
+                 name="q" placeholder="Search products..." 
+                 value="{{ request.GET.q }}" aria-label="Search">
+          <button class="btn btn-outline-light btn-sm" type="submit">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </form>
+      
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
@@ -77,16 +103,20 @@
               <i class="fas fa-heart"></i> Favorites
             </a>
           </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+<li class="nav-item dropdown" id="user-dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fas fa-user"></i> {{ user.first_name|default:user.username }}
             </a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Profile</a></li>
-              <li><a class="dropdown-item" href="{% url 'view_cart' %}">My Cart</a></li>
-              <li><a class="dropdown-item" href="{% url 'view_favorites' %}">My Favorites</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle"></i> Profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'view_cart' %}"><i class="fas fa-shopping-cart"></i> My Cart</a></li>
+              <li><a class="dropdown-item" href="{% url 'view_favorites' %}"><i class="fas fa-heart"></i> My Favorites</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+              <li>
+                <a class="dropdown-item text-danger" href="{% url 'logout' %}" onclick="return confirmLogout()">
+                  <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+              </li>
             </ul>
           </li>
         {% else %}
@@ -115,6 +145,11 @@ function updateCartCount() {
                 cartCount.style.display = data.count > 0 ? 'inline' : 'none';
             });
     }
+}
+
+// Logout confirmation
+function confirmLogout() {
+    return confirm('Are you sure you want to logout?');
 }
 
 // Update cart count on page load

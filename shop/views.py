@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
+from django.db.models import Q
 
 def home(request):
     return render(request,"shop/index.html")
@@ -96,6 +97,40 @@ def Collectionsview(request,name):
     else:
         messages.warning(request,"no such category found")
         return redirect("collections")
+
+def search_products(request):
+    """Search products by name, description, or vendor"""
+    query = request.GET.get('q', '')
+    filter_type = request.GET.get('filter', 'all')  # all, cart, favorites
+    
+    # Base queryset - only active products
+    products = Product.objects.filter(status=0)
+    
+    # Apply search query
+    if query:
+        products = products.filter(
+            Q(name__icontains=query) |
+            Q(description__icontains=query) |
+            Q(vendor__icontains=query)
+        )
+    
+    # Apply filters based on user lists
+    if request.user.is_authenticated:
+        if filter_type == 'cart':
+            # Filter products that are in user's cart
+            products = products.filter(cart__user=request.user)
+        elif filter_type == 'favorites':
+            # Filter products that are in user's favorites
+            products = products.filter(favorite__user=request.user)
+    
+    context = {
+        'products': products,
+        'query': query,
+        'filter_type': filter_type,
+        'search_performed': bool(query)
+    }
+    
+    return render(request, 'shop/products/search.html', context)
 
 @login_required
 def add_to_cart(request, product_id):
